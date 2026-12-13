@@ -1,0 +1,34 @@
+{
+  "her": {
+    "idle1": "her_idle1.gif",
+    "idle2": "her_idle2.gif",
+    "idle3": "her_idle3.gif",
+    "idle4": "her_idle4.gif",
+    "blink": "her_blink.gif",
+    "drink": "her_drink.gif",
+    "cheers": "her_cheers.gif",
+    "puke": "her_puke.gif",
+    "propose": "her_propose.gif",
+    "accept": "her_accept.gif",
+    "shuffle": "her_shuffle.gif",
+    "victory": "her_victory.gif",
+    "bow": "her_bow.gif",
+    "cry": "her_cry.gif",
+    "passed": "her_passed.gif",
+    "facepalm": "her_facepalm.gif",
+    "sulk": "her_sulk.gif"
+  },
+  "hand": {
+    "standby": "hand_standby.gif",
+    "yes": "hand_yes.gif",
+    "no": "hand_no.gif",
+    "drink": "hand_drink.gif",
+    "cheers": "hand_cheers.gif",
+    "cough": "hand_cough.gif",
+    "bell": "hand_bell.gif",
+    "coin": "hand_coin.gif",
+    "pray": "hand_pray.gif",
+    "kiss": "hand_kiss.gif",
+    "twohand": "hand_twohand.gif"
+  }
+}
