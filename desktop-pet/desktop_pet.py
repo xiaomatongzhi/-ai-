@@ -24,7 +24,17 @@ from PyQt6.QtGui import (QAction, QColor, QFont, QFontMetrics, QIcon, QImageRead
                          QMovie, QPainter, QPainterPath, QPen, QPixmap)
 from PyQt6.QtWidgets import QApplication, QLabel, QMenu, QSystemTrayIcon, QWidget
 
-APP_DIR = Path(__file__).resolve().parent
+FROZEN = getattr(sys, "frozen", False)
+
+
+def resource_dir():
+    """打包成 exe 后资源在临时解包目录里。"""
+    if FROZEN:
+        return Path(getattr(sys, "_MEIPASS", Path(sys.executable).parent))
+    return Path(__file__).resolve().parent
+
+
+APP_DIR = resource_dir()
 ASSETS = APP_DIR / "assets"
 CFG_DIR = Path(os.getenv("APPDATA") or Path.home()) / "TrickBarPet"
 CFG_FILE = CFG_DIR / "config.json"
@@ -130,11 +140,13 @@ RUN_NAME = "TrickBarPet"
 
 
 def _run_cmd():
+    if FROZEN:
+        return '"%s"' % sys.executable
     exe = sys.executable
     pyw = Path(exe).with_name("pythonw.exe")
     if pyw.exists():
         exe = str(pyw)
-    return '"%s" "%s"' % (exe, str(APP_DIR / "desktop_pet.py"))
+    return '"%s" "%s"' % (exe, str(Path(__file__).resolve().parent / "desktop_pet.py"))
 
 
 def is_autostart():
